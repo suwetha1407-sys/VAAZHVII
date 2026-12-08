@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VAAZHVI | HEALTHXCARE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+:root{
+ --navy:#082d52;--blue:#087bdc;--sky:#43b5f5;--pale:#eaf5ff;
+ --bg:#f3f8fd;--text:#173651;--muted:#71869b;--line:#dce9f5;
+ --white:#fff;--shadow:0 12px 35px rgba(20,65,105,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+h1,h2,h3,h4,h5,p{margin-top:0}
+h2{font-size:23px}
+h3{font-size:18px}
+a{color:var(--blue)}
+.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:rgb(91, 52, 52);font-weight:700}
+.btn:hover{filter:brightness(.95)}
+.btn.light{background:#e9f5ff;color:var(--blue)}
+.btn.outline{background:white;border:1px solid var(--line);color:var(--text)}
+.btn.danger{background:#fff0f0;color:#c83d48}
+.btn.smallbtn{padding:7px 10px;font-size:12px}
+.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;outline:none;margin:6px 0 13px}
+.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px #087bdc16}
+label{font-size:13px;font-weight:700}
+textarea.field{min-height:90px;resize:vertical}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow)}
+.card h3{font-weight:800}
+.tag{display:inline-block;background:#eaf5ff;color:#087bdc;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.row{display:flex;align-items:center;gap:12px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.iconbox{width:48px;height:48px;border-radius:14px;background:#e8f5ff;color:var(--blue);display:grid;place-items:center;font-size:23px;flex-shrink:0}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.notice{background:#fff8e9;border:1px solid #f1dfb8;border-radius:11px;padding:13px;font-size:12px;color:#755522;line-height:1.6}
+.success{background:#edfaf3;border:1px solid #ccebd8;color:#216842;border-radius:10px;padding:12px;font-size:13px}
+.danger-note{background:#fff0f0;border:1px solid #f1cccc;color:#8b3030;border-radius:10px;padding:12px;font-size:13px}
+.progress{height:9px;background:#eaf1f7;border-radius:20px;overflow:hidden;margin:8px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#087bdc,#50bafa);border-radius:20px}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:450px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+th{color:#71869b;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+/* LOGIN */
+#loginScreen{min-height:100vh;display:grid;place-items:center;padding:25px;
+background:linear-gradient(120deg,#031f3edc,#087bdc88),
+url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1800") center/cover fixed}
+.loginbox{width:min(1080px,100%);min-height:620px;background:white;border-radius:26px;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;box-shadow:0 30px 90px #001a3766;animation:rise .6s ease}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.loginvisual{padding:48px;color:white;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#05294feF,#087bdc78),url("https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=1200") center/cover}
+.logomark{width:78px;height:78px;border:2px solid #a5e6ff;border-radius:25px;display:grid;place-items:center;font-size:42px;background:#ffffff18}
+.loginvisual h1{font-size:44px;letter-spacing:2px;margin:28px 0 3px}
+.loginvisual h2{letter-spacing:4px;font-size:20px}
+.loginvisual p{line-height:1.8;color:#e5f4ff;max-width:420px}
+.loginchips{display:flex;flex-wrap:wrap;gap:8px}
+.loginchips span{border:1px solid #ffffff77;background:#ffffff1c;border-radius:25px;padding:8px 12px;font-size:11px}
+.loginform{padding:55px 48px;display:flex;flex-direction:column;justify-content:center}
+.loginform h2{font-size:29px;color:var(--navy);font-weight:800;margin-bottom:7px}
+.loginform .field{margin-bottom:18px}
+.loginbrand{color:var(--blue);font-size:34px;margin-bottom:18px}
+.demo-credentials{background:#eff7ff;border-radius:12px;padding:13px;font-size:12px;line-height:1.9;margin-top:17px;color:#355d7d}
+/* APP SHELL */
+#app{display:none}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:255px;background:linear-gradient(180deg,#07396d,#052747);color:white;padding:18px 12px;overflow:auto;z-index:20}
+.brand{text-align:center;padding:8px 5px 20px}
+.brandlogo{height:58px;width:58px;border:2px solid #8fe1ff;border-radius:19px;display:grid;place-items:center;margin:auto auto 8px;font-size:30px}
+.brand h2{font-size:23px;color:white;margin:0;font-weight:800}
+.brand small{letter-spacing:2px;color:#b8ddf8;font-size:10px}
+.navtitle{font-size:10px;color:#8dbce3;letter-spacing:1.5px;margin:17px 12px 6px}
+.navitem{display:flex;align-items:center;gap:12px;padding:11px 12px;margin:3px 0;border-radius:10px;color:#e7f4ff;font-size:12px;cursor:pointer;transition:.2s}
+.navitem i{font-size:17px;width:21px;text-align:center}
+.navitem:hover,.navitem.active{background:#087bdc;color:white}
+.main{margin-left:255px;min-height:100vh}
+.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 25px;position:sticky;top:0;z-index:10;gap:15px}
+.searchbox{position:relative;width:min(400px,45%)}
+.searchbox i{position:absolute;left:14px;top:12px;color:var(--blue)}
+.searchbox input{width:100%;padding:11px 12px 11px 39px;border:1px solid var(--line);border-radius:25px;background:#f7fbff}
+.topright{display:flex;align-items:center;gap:10px}
+.toplogo{font-weight:800;color:var(--navy);font-size:13px}
+.toplogo i{color:var(--blue);font-size:24px;vertical-align:middle}
+.content{padding:23px;max-width:1600px;margin:auto}
+.page{display:none}
+.page.active{display:block;animation:rise .25s ease}
+.pagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.pagehead p{color:var(--muted);font-size:13px;margin:5px 0 0}
+.hero{min-height:255px;border-radius:21px;padding:34px;color:white;display:flex;align-items:center;background:linear-gradient(90deg,#053b77 0%,#087bdce8 57%,#087bdc44 100%),url("https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1500") center/cover;box-shadow:var(--shadow)}
+.hero h1{font-size:31px;font-weight:800;max-width:590px}
+.hero p{color:#e8f5ff;line-height:1.7}
+.metric{display:flex;align-items:center;gap:13px;padding:17px}
+.metric strong{display:block;font-size:24px;margin:5px 0}
+.metric small{color:var(--muted)}
+.quick{cursor:pointer;transition:.2s;text-align:center;padding:16px}
+.quick:hover{transform:translateY(-3px);border-color:#90c9f2}
+.quick i{font-size:25px;color:var(--blue);display:block;margin-bottom:8px}
+.quick span{font-size:12px;font-weight:700}
+.timeline{border-left:2px solid #a9d6f6;margin:15px 0 0 8px;padding-left:20px}
+.timelineitem{position:relative;margin:0 0 19px}
+.timelineitem:before{content:"";position:absolute;left:-26px;top:3px;width:10px;height:10px;background:var(--blue);border:3px solid white;border-radius:50%;box-shadow:0 0 0 1px #a9d6f6}
+.listitem{padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.6}
+.listitem:last-child{border:0}
+.chartbox{height:235px;position:relative}
+.modalback{position:fixed;inset:0;background:#061d35aa;display:none;place-items:center;z-index:99;padding:15px}
+.modal{background:white;padding:24px;border-radius:17px;width:min(450px,100%)}
+.toast{position:fixed;right:20px;bottom:20px;background:#07396d;color:white;padding:14px 18px;border-radius:12px;z-index:100;box-shadow:var(--shadow);display:none}
+@media(max-width:1000px){
+ .sidebar{width:72px;padding:12px 6px}
+ .brand h2,.brand small,.navtitle,.navitem span{display:none}
+ .brandlogo{width:46px;height:46px;font-size:23px}
+ .navitem{justify-content:center;padding:13px 4px}
+ .main{margin-left:72px}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .loginbox{grid-template-columns:1fr}
+ .loginvisual{min-height:265px;padding:25px}
+ .loginvisual h1{font-size:33px;margin-top:15px}
+ .loginform{padding:30px 25px}
+ .content{padding:13px}
+ .topbar{height:auto;flex-wrap:wrap;padding:12px}
+ .searchbox{width:100%;max-width:none}
+ .toplogo{display:none}
+ .g2,.g3{grid-template-columns:1fr}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .hero{padding:23px;min-height:230px}
+ .hero h1{font-size:24px}
+ .pagehead{align-items:flex-start;flex-direction:column}
+}
+@media print{
+ .sidebar,.topbar,.no-print{display:none!important}
+ .main{margin:0}
+ .page{display:none!important}
+ #doctor.page{display:block!important}
+ body{background:white}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="loginScreen">
+ <div class="loginbox">
+  <div class="loginvisual">
+   <div>
+    <div class="logomark"><i class="bi bi-heart-pulse"></i></div>
+    <h1>VAAZHVI</h1><h2>HEALTHXCARE</h2>
+    <p>Your personal healthcare companion. Manage your health records, understand your reports and build healthier daily routines.</p>
+    <div class="loginchips">
+     <span><i class="bi bi-shield-check"></i> Health Records</span>
+     <span><i class="bi bi-activity"></i> Wellness Tracking</span>
+     <span><i class="bi bi-file-medical"></i> Report Manager</span>
+    </div>
+   </div>
+   <div><h3>Your Health. Our Care.</h3><small>TRACK · MANAGE · LIVE HEALTHY</small></div>
+  </div>
+  <div class="loginform">
+   <div class="loginbrand"><i class="bi bi-heart-pulse-fill"></i></div>
+   <h2>Welcome Back</h2>
+   <p class="muted">Sign in to continue your health journey.</p>
+   <label>Email Address</label>
+   <input class="field" id="loginEmail" type="email" placeholder="Enter your email">
+   <label>Password</label>
+   <div style="position:relative">
+    <input class="field" id="loginPassword" type="password" placeholder="Enter password">
+    <button class="btn light smallbtn" style="position:absolute;right:5px;top:7px" onclick="togglePass()"><i class="bi bi-eye"></i></button>
+   </div>
+   <button class="btn" style="width:100%;padding:14px" onclick="login()">Sign In <i class="bi bi-arrow-right"></i></button>
+   <div class="demo-credentials">
+    <b>DEMO ACCOUNT</b><br>
+    Email: ananya@vaazhvi.demo<br>
+    Password: Vaazhvi@123
+   </div>
+   <p class="small muted" style="margin-top:15px">Student project prototype · Fictional sample patient data</p>
+  </div>
+ </div>
+</section>
+
+<!-- APP -->
+<div id="app">
+<aside class="sidebar">
+ <div class="brand">
+  <div class="brandlogo"><i class="bi bi-heart-pulse"></i></div>
+  <h2>VAAZHVI</h2><small>HEALTHXCARE</small>
+ </div>
+ <div class="navtitle">MAIN MENU</div>
+ <div class="navitem active" data-page="dashboard"><i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span></div>
+ <div class="navitem" data-page="profile"><i class="bi bi-person-vcard"></i><span>Patient Profile</span></div>
+ <div class="navitem" data-page="history"><i class="bi bi-clock-history"></i><span>Medical History</span></div>
+ <div class="navtitle">HEALTH MANAGEMENT</div>
+ <div class="navitem" data-page="reports"><i class="bi bi-file-earmark-medical"></i><span>Health Reports</span></div>
+ <div class="navitem" data-page="compare"><i class="bi bi-graph-up-arrow"></i><span>Report Comparison</span></div>
+ <div class="navitem" data-page="doctor"><i class="bi bi-file-medical"></i><span>Doctor Summary</span></div>
+ <div class="navitem" data-page="vaccines"><i class="bi bi-shield-plus"></i><span>Vaccination</span></div>
+ <div class="navitem" data-page="scanner"><i class="bi bi-capsule"></i><span>Medicine Scanner</span></div>
+ <div class="navtitle">DAILY WELLNESS</div>
+ <div class="navitem" data-page="wellness"><i class="bi bi-heart-pulse"></i><span>Wellness Tracker</span></div>
+ <div class="navitem" data-page="analytics"><i class="bi bi-bar-chart-line"></i><span>Health Analytics</span></div>
+ <div class="navitem" data-page="reminders"><i class="bi bi-alarm"></i><span>Reminders & Alarms</span></div>
+ <div class="navtitle">HEALTH SERVICES</div>
+ <div class="navitem" data-page="firstaid"><i class="bi bi-plus-square"></i><span>First Aid Assistant</span></div>
+ <div class="navitem" data-page="hospital"><i class="bi bi-hospital"></i><span>Hospital Finder</span></div>
+ <div class="navitem" data-page="blood"><i class="bi bi-droplet-half"></i><span>Blood Availability</span></div>
+ <div class="navitem" data-page="alerts"><i class="bi bi-bell"></i><span>Health Alerts</span></div>
+ <div class="navitem" data-page="ask"><i class="bi bi-search-heart"></i><span>Ask VAAZHVI</span></div>
+ <div class="navtitle">ACCOUNT</div>
+ <div class="navitem" data-page="privacy"><i class="bi bi-shield-lock"></i><span>Privacy & Consent</span></div>
+ <div class="navitem" onclick="logout()"><i class="bi bi-box-arrow-left"></i><span>Logout</span></div>
+</aside>
+
+<main class="main">
+ <header class="topbar no-print">
+  <div class="searchbox"><i class="bi bi-search"></i><input id="globalSearch" placeholder="Search VAAZHVI..." onkeydown="if(event.key==='Enter')globalSearchAction()"></div>
+  <div class="topright">
+   <button class="btn light smallbtn" onclick="toggleLanguage()">தமிழ் / EN</button>
+   <button class="btn outline smallbtn" onclick="go('reminders')"><i class="bi bi-bell"></i></button>
+   <div class="row"><div class="iconbox" style="width:37px;height:37px;border-radius:50%"><i class="bi bi-person"></i></div><div><b style="font-size:12px">Ananya</b><div class="small muted">Demo Patient</div></div></div>
+  </div>
+ </header>
+
+ <div class="content">
+
+ <!-- DASHBOARD -->
+ <section class="page active" id="dashboard">
+    <div class="grid g2">
+    <div><label>City / Area</label><input class="field" id="hospitalArea" placeholder="Enter location"></div>
+    <div><label>Specialty</label><select class="field" id="hospitalSpecialty"><option>Hospitals</option><option>General physician</option><option>Cardiology</option><option>Dermatology</option><option>Orthopaedics</option><option>Paediatrics</option><option>Eye hospital</option><option>Dental clinic</option></select></div>
+   </div>
+   <button class="btn" onclick="searchHospital()">Search on Map</button>
+   <button class="btn light" onclick="nearbyHospital()">Use My Location</button>
+   <div class="notice" style="margin-top:15px">Map search opens an external map service. Verify hospital details, specialist availability and emergency services directly with the facility.</div>
+   <p style="margin-top:15px"><a href="https://facility.abdm.gov.in/" target="_blank">ABDM Health Facility Registry</a></p>
+  </div>
+ </section>
